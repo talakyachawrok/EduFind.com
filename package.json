@@ -1,0 +1,21 @@
+{
+  "name": "edufinder",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "node -e \"const fs=require('fs'),cp=require('child_process');if(fs.existsSync('frontend/package.json')){cp.execSync('npm --prefix frontend install && npm --prefix frontend run build',{stdio:'inherit'});if(fs.existsSync('frontend/dist')){fs.cpSync('frontend/dist','dist',{recursive:true});}}else{cp.execSync('npm run build',{stdio:'inherit'});}\"",
+    "preview": "npm --prefix frontend run preview",
+    "start": "npm --prefix backend run start",
+    "backend:dev": "npm --prefix backend run dev",
+    "backend:build": "npm --prefix backend run build",
+    "backend:start": "npm --prefix backend run start",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build"
+  }
+}
